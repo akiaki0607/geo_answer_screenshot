@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI对话链接截图系统</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入xlsx库用于前端解析Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>AI对话链接截图系统 V2.0</h1>
+            <p class="subtitle">支持Excel上传、自动截图、COS存储、MySQL数据库</p>
+        </header>
+
+        <!-- 上传区域 -->
+        <div class="upload-section">
+            <div class="upload-box" id="upload-box">
+                <input type="file" id="file-input" accept=".xlsx,.xls" style="display: none;">
+                <label for="file-input" class="upload-label" id="upload-label">
+                    <div class="upload-icon">📁</div>
+                    <div class="upload-text">
+                        <strong>点击选择Excel文件</strong>
+                        <span>或拖拽文件到此处</span>
+                    </div>
+                </label>
+                <div id="file-info" class="file-info" style="display: none;"></div>
+                <!-- 备用按钮 -->
+                <button id="browse-btn" class="btn btn-primary" style="margin-top: 15px;">浏览文件</button>
+            </div>
+
+            <div class="upload-actions">
+                <button id="parse-btn" class="btn btn-primary" disabled>解析Excel</button>
+                <button id="start-btn" class="btn btn-success" disabled>开始截图</button>
+                <button id="clear-btn" class="btn btn-danger">清空数据</button>
+            </div>
+        </div>
+
+        <!-- 进度条 -->
+        <div id="progress-section" class="progress-section" style="display: none;">
+            <div class="progress-info">
+                <span id="progress-text">准备中...</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="progress-stats">
+                <span>总数: <strong id="stat-total">0</strong></span>
+                <span>成功: <strong id="stat-success" class="text-success">0</strong></span>
+                <span>失败: <strong id="stat-failed" class="text-danger">0</strong></span>
+            </div>
+        </div>
+
+        <!-- 数据预览 -->
+        <div id="preview-section" class="data-section" style="display: none;">
+            <h3>📋 数据预览</h3>
+            <div class="table-container">
+                <table id="preview-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>客户名称</th>
+                            <th>AI平台</th>
+                            <th>提问问题</th>
+                            <th>对话链接</th>
+                        </tr>
+                    </thead>
+                    <tbody id="preview-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 结果展示 -->
+        <div id="result-section" class="data-section" style="display: none;">
+            <h3>📊 处理结果</h3>
+            <div class="table-container">
+                <table id="result-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th width="50">ID</th>
+                            <th width="120">客户名称</th>
+                            <th width="100">AI平台</th>
+                            <th>提问问题</th>
+                            <th width="100">对话链接</th>
+                            <th width="200">截图</th>
+                            <th width="80">状态</th>
+                        </tr>
+                    </thead>
+                    <tbody id="result-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 图片预览模态框 -->
+    <div id="image-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-info">
+                <h3 id="modal-title">截图预览</h3>
+                <div id="modal-details"></div>
+            </div>
+            <div class="modal-image-container">
+                <img id="modal-image" src="" alt="截图预览">
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
